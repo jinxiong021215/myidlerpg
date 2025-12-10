@@ -26,25 +26,8 @@ class BattleApiController extends Controller
             return response()->json(['error' => '角色不存在'], 404);
         }
 
-        // 恢复体力
-        $this->battleService->restoreStamina($character);
-        
-        // 执行自动战斗（只在自动战斗开启且有体力时）
+        // 暂时不执行自动战斗功能
         $battle = null;
-        if ($character->is_auto_battle && $character->hasStamina(1)) {
-            // 检查距离上次战斗是否至少5秒
-            $canBattle = true;
-            if ($character->last_battle_at) {
-                $secondsSinceLastBattle = now()->diffInSeconds($character->last_battle_at);
-                if ($secondsSinceLastBattle < 5) {
-                    $canBattle = false;
-                }
-            }
-            
-            if ($canBattle) {
-                $battle = $this->battleService->autoBattle($character);
-            }
-        }
 
         // 刷新角色数据以获取最新状态
         $character->refresh();
